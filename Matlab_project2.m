@@ -22,7 +22,10 @@ NO_DATA_KICK = 3;   % seconds until soft reset
 NO_DATA_DROP = 8;   % seconds until reconnect
 ROUND_LOG = fullfile(fileparts(mfilename("fullpath")), "round_data.txt");
 LEADERBOARD = fullfile(fileparts(mfilename("fullpath")), "leaderboard.txt");
-CAUGHT_SOUND = fullfile(fileparts(mfilename("fullpath")), "olm_caught.wav");
+SFX_DIR = fileparts(mfilename("fullpath"));
+SFX_CAUGHT = fullfile(SFX_DIR, "Caught.mp3");                  % olm catches you
+SFX_WIN = fullfile(SFX_DIR, "Ending like you won.mp3");        % reach the end
+SFX_SPOT = fullfile(SFX_DIR, "Secret Path and Start.mp3");     % secret spot + round start
 MUSIC_NAME = fullfile(fileparts(mfilename("fullpath")), "background_music"); % .mp3/.wav/.m4a/.ogg/.flac
 MUSIC_VOLUME = 0.4; % 0-1
 G = 9.81;           % 1g = shorted sensor
@@ -375,8 +378,10 @@ board = loadBoard();
 stuckHist = false(1, SHORT_WIN);
 shorting = false;
 
-% Caught sound
-caughtPlayer = makeCaughtPlayer();
+% Sound effects
+sfxCaught = makeSfx(SFX_CAUGHT);
+sfxWin = makeSfx(SFX_WIN);
+sfxSpot = makeSfx(SFX_SPOT);
 
 % Background music (none until a background_music file is added)
 musicPlayer = makeMusicPlayer();
@@ -618,7 +623,7 @@ start(gameTimer);
                     if gameState == "playing" && gaugeVal >= 100
                         gameState = "lose";
                         lastActivity = tic;   % start idle countdown on lose screen
-                        playCaught();
+                        playSfx(sfxCaught);
                         logRound("lose");
                     end
 
@@ -630,6 +635,7 @@ start(gameTimer);
 
                     if gameState == "start" && startBeamOn
                         gameState = "playing";
+                        playSfx(sfxSpot);
                         history = zeros(1, SMOOTH_N);
                         roundTimer = tic;
                         % Back to back: started less than B2B_GAP s after the last round ended
@@ -682,6 +688,7 @@ start(gameTimer);
                         endLbl.Text = "End Beam: part on";
                         if gameState == "playing"
                             gameState = "win";
+                            playSfx(sfxWin);
                             lastActivity = tic;   % start idle countdown on win screen
                             logRound("win");
                             addWinner(toc(roundTimer));
@@ -996,6 +1003,7 @@ start(gameTimer);
     %% Special events: show the event page and run its effect
     % Only called the first time a spot is found each round
     function startSpecialEvent(n)
+        playSfx(sfxSpot);
         activeEvent = n;
         eventLeaving = false;
         spotsFound(n) = true;
@@ -1074,28 +1082,25 @@ start(gameTimer);
         end
     end
 
-    %% "Olm caught you" sound
-    % Loads CAUGHT_SOUND. If the file doesn't exist yet, writes a placeholder growl
-    % to it first - replace olm_caught.wav with any .wav to change the sound.
-    function p = makeCaughtPlayer()
+    %% Sound effects
+    function p = makeSfx(file)
         p = [];
         try
-            if ~isfile(CAUGHT_SOUND)
-                fs = 44100;
-                t = (0:1/fs:1.2)';
-                f = 220 * exp(-1.6 * t);                    % pitch sweeps down
-                tone = sin(2*pi*cumsum(f)/fs) + 0.5 * sin(2*pi*cumsum(f/2)/fs);
-                growl = 0.35 * randn(size(t)) .* (0.5 + 0.5 * sin(2*pi*30*t));
-                env = min(1, t / 0.05) .* exp(-1.5 * t);    % quick attack, slow fade
-                y = (tone + growl) .* env;
-                y = 0.9 * y / max(abs(y));
-                audiowrite(CAUGHT_SOUND, y, fs);
-                fprintf("Wrote placeholder sound %s\n", CAUGHT_SOUND);
-            end
-            [y, fs] = audioread(CAUGHT_SOUND);
+            [y, fs] = audioread(file);
             p = audioplayer(y, fs);
         catch sndErr
-            fprintf("Caught sound unavailable: %s\n", sndErr.message);
+            fprintf("Sound unavailable (%s): %s\n", file, sndErr.message);
+        end
+    end
+
+    function playSfx(p)
+        try
+            if ~isempty(p)
+                stop(p);
+                play(p);
+            end
+        catch sndErr
+            fprintf("Could not play sound: %s\n", sndErr.message);
         end
     end
 
@@ -1117,17 +1122,6 @@ start(gameTimer);
             return
         end
         fprintf("No background music - add background_music.mp3 (or .wav) next to the game\n");
-    end
-
-    function playCaught()
-        try
-            if ~isempty(caughtPlayer)
-                stop(caughtPlayer);
-                play(caughtPlayer);
-            end
-        catch sndErr
-            fprintf("Could not play caught sound: %s\n", sndErr.message);
-        end
     end
 
     %% When the last round in round_data.txt ended (so back to back works across restarts)
