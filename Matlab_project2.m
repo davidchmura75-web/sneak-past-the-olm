@@ -213,7 +213,9 @@ evBg    = [0.10 0.05 0.25; 0.02 0.18 0.22; 0.20 0.12 0.02];
 evTitle = ["Secret Spot 1", "Secret Spot 2", "Secret Spot 3"];
 evColor = [C.gold; C.aqua; C.glow];
 evImg   = ["olm_drawing_4am.png", "confused_olm.png", "alert_olm.png"];
-evSub   = repmat(sprintf("You found a secret spot!  -%d seconds off your time", SPOT_BONUS), 1, 3);
+evSub   = [sprintf("Olms can go over 10 years without eating!  -%d seconds off your time", SPOT_BONUS), ...
+           sprintf("Olms are sociable creatures despite not being able to see.  -%d seconds off your time", SPOT_BONUS), ...
+           sprintf("A group of olms is called a congress.  -%d seconds off your time", SPOT_BONUS)];
 
 scrBg    = [scrBg; evBg];
 scrTitle = [scrTitle evTitle];
