@@ -281,7 +281,9 @@ for k = 1:2
 
     % Full-page overlays
     for s = 1:NUM_SCR
-        pnl = uipanel(grid, "BorderType", "none", "BackgroundColor", scrBg(s,:));
+        % Only the start page shows at launch (the last panel made would be on top)
+        pnl = uipanel(grid, "BorderType", "none", "BackgroundColor", scrBg(s,:), ...
+            "Visible", s == 1);
         pnl.Layout.Row = [1 5]; pnl.Layout.Column = [1 4];
 
         % Olm picture, title, subtitle, hint/instructions
@@ -409,7 +411,8 @@ gameTimer = timer("Tag", "OlmCavernLoop", ...
     "ExecutionMode", "fixedSpacing", "Period", 0.05, ...
     "BusyMode", "drop", ...
     "TimerFcn", @(~, ~) safeTick(), ...
-    "StopFcn", @(~, ~) shutdown());
+    "StopFcn", @(~, ~) stopGame());
+closing = false;
 
 % Closing either window stops the game
 fig.CloseRequestFcn = @(~, ~) stopGame();
@@ -529,13 +532,13 @@ start(gameTimer);
                 firstTry = false;
                 lastRetry = tic;
 
-                % Pick a port
-                ports = serialportlist("available");
+                % Pick a port (USB serial only - Bluetooth COM ports hang when opened)
+                [ports, usbPorts] = listPorts();
                 tryPort = "";
                 if any(ports == picoPort)
                     tryPort = picoPort;
-                elseif ~pinned && ~isempty(ports)
-                    tryPort = ports(end);
+                elseif ~pinned && ~isempty(usbPorts)
+                    tryPort = usbPorts(end);
                 end
 
                 % Try opening it
@@ -758,7 +761,7 @@ start(gameTimer);
             % Port unplugged
             if toc(lastPortCheck) > 1
                 lastPortCheck = tic;
-                if ~any(serialportlist("all") == picoPort)
+                if ~any(listPorts() == picoPort)
                     error("Pico:gone", "%s disappeared", picoPort);
                 end
             end
@@ -828,13 +831,45 @@ start(gameTimer);
         drawnow;
     end
 
-    %% Stop the timer (its StopFcn does the cleanup)
-    function stopGame()
-        if isvalid(gameTimer) && gameTimer.Running == "on"
-            stop(gameTimer);
-        else
-            shutdown();
+    %% Serial ports: all COM ports, and just the USB ones (the Pico)
+    % Reads the registry instead of serialportlist("available"), which takes ~5 s
+    % per call probing Bluetooth ports and froze the game loop.
+    function [ports, usbPorts] = listPorts()
+        ports = strings(1, 0);
+        usbPorts = strings(1, 0);
+        if ~ispc
+            ports = serialportlist("all");
+            usbPorts = ports;
+            return
         end
+        key = 'HARDWARE\DEVICEMAP\SERIALCOMM';
+        try
+            devs = winqueryreg("name", "HKEY_LOCAL_MACHINE", key);
+        catch
+            return      % no serial ports at all
+        end
+        for i = 1:numel(devs)
+            port = string(winqueryreg("HKEY_LOCAL_MACHINE", key, devs{i}));
+            ports(end+1) = port; %#ok<AGROW>
+            if ~contains(devs{i}, "Bth", "IgnoreCase", true)
+                usbPorts(end+1) = port; %#ok<AGROW>
+            end
+        end
+    end
+
+    %% Stop the game and close both windows right away
+    function stopGame()
+        if closing
+            return
+        end
+        closing = true;
+        try
+            if isvalid(gameTimer)
+                stop(gameTimer);
+            end
+        catch
+        end
+        shutdown();
     end
 
     %% Leaderboard: read leaderboard.txt (name,time_s,date_time,spots,back_to_back)
@@ -1140,6 +1175,9 @@ start(gameTimer);
 
     %% Cleanup
     function shutdown()
+        % Windows first, so closing always works even if the cleanup below fails
+        figs = [fig adminFig];
+        delete(figs(isvalid(figs)));
         if gameState == "playing"
             logRound("quit");
             gameState = "start";
@@ -1162,8 +1200,6 @@ start(gameTimer);
             end
         end
         PicoObj = [];
-        figs = [fig adminFig];
-        delete(figs(isvalid(figs)));
         if isvalid(gameTimer)
             delete(gameTimer);
         end
