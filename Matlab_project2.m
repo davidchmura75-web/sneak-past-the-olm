@@ -22,6 +22,7 @@ NO_DATA_KICK = 3;   % seconds until soft reset
 NO_DATA_DROP = 8;   % seconds until reconnect
 ROUND_LOG = fullfile(fileparts(mfilename("fullpath")), "round_data.txt");
 LEADERBOARD = fullfile(fileparts(mfilename("fullpath")), "leaderboard.txt");
+IMG_DIR = fileparts(mfilename("fullpath"));  % images load from the game folder, not the current folder
 G = 9.81;           % 1g = shorted sensor
 SHORT_TOL = 0.05;   % 1g tolerance
 SHORT_WIN = 100;    % readings checked
@@ -246,7 +247,7 @@ for k = 1:2
     titles(k).Layout.Row = 2; titles(k).Layout.Column = [2 3];
 
     % Drawn by me fr
-    img = uiimage(grid, "ImageSource", "olm_image.png");
+    img = uiimage(grid, "ImageSource", fullfile(IMG_DIR, "olm_image.png"));
     img.Layout.Row = 3; img.Layout.Column = 2;
 
     % Vibration gauge, with a label saying what it is and a warning underneath
@@ -301,7 +302,7 @@ for k = 1:2
             winRow = uigridlayout(gl, [1 2], "ColumnWidth", {'0.7x', '1.3x'}, ...
                 "Padding", 0, "ColumnSpacing", 20, "BackgroundColor", scrBg(s,:));
             winRow.Layout.Row = 2;
-            olm = uiimage(winRow, "ImageSource", scrImg(s), "ScaleMethod", "fit");
+            olm = uiimage(winRow, "ImageSource", fullfile(IMG_DIR, scrImg(s)), "ScaleMethod", "fit");
             olm.Layout.Column = 1;
             lbCol = uigridlayout(winRow, [2 1], "RowHeight", {'0.4x', '1x'}, ...
                 "Padding", 0, "RowSpacing", 2, "BackgroundColor", scrBg(s,:));
@@ -315,7 +316,7 @@ for k = 1:2
                 "HorizontalAlignment", "left", "VerticalAlignment", "top");
             lbLbls(k).Layout.Row = 2;
         else
-            olm = uiimage(gl, "ImageSource", scrImg(s), "ScaleMethod", "fit");
+            olm = uiimage(gl, "ImageSource", fullfile(IMG_DIR, scrImg(s)), "ScaleMethod", "fit");
             olm.Layout.Row = 2;
         end
 

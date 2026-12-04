@@ -1407,3 +1407,46 @@ started
 2026-12-03 20:05:39
 
 
+2026-12-03 20:10:11  -  Last run did not close cleanly - MATLAB probably crashed
+Last step reached before the crash:
+started
+2026-12-03 20:06:20
+
+
+2026-12-03 20:10:30  -  Game loop error (game was reset to start)
+Error using Matlab_project2/gameTick (line 860)
+Error writing String.
+Error writing data to the serial port.
+A device attached to the system is not functioning
+
+Error in Matlab_project2/safeTick (line 444)
+            fid = fopen(ERROR_LOG, "a");
+            ^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+
+
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.ui.internal.componentframework.services.optional.PositionBehaviorAddOn/handleClientPositionEvent (line 102)
+                        positionStruct = PositionBehaviorAddOn.translateClientPositionEvent(eventStructure);
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.ui.internal.WebUIContainerController/handleEvent (line 128)
+                handled = obj.positionBehavior.handleClientPositionEvent( src, eventStructure, obj.Model);
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.ui.internal.WebPanelController/handleEvent (line 176)
+                    handleEvent@matlab.ui.internal.WebUIContainerController( obj, src, event );
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.ui.internal.controller.WebCanvasContainerController>@(varargin)weakObj.Handle.handleEvent(varargin{:}) (line 92)
+            obj.EventHandlingService.attachEventListener( @(varargin) weakObj.Handle.handleEvent(varargin{:}) );
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in viewmodel.internal.factory.ManagerFactoryProducer>@(src,event)callback(src,viewmodel.internal.factory.ManagerFactoryProducer.convertStructToEventData(event)) (line 76)
+            proxyCallback = @(src, event)callback(src, ...
+                                         ^^^^^^^^^^^^^^^^^
+
+2026-12-03 20:18:48  -  Last run did not close cleanly - MATLAB probably crashed
+Last step reached before the crash:
+button: received (state start)
+2026-12-03 20:14:41
+
+
