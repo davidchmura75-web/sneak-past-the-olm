@@ -57,7 +57,7 @@ C.blue  = [0.35 0.65 1.00];
 %% Font
 % Oh Whale (fonts/OhWhale-oYZq.ttf)
 FONT = "Oh Whale";
-if ~any(strcmp(listfonts, FONT))
+if ispc && ~any(strcmp(listfonts, FONT))   % Windows-only install (Mac: double-click the .ttf in fonts/)
     fontSrc = fullfile(fileparts(mfilename("fullpath")), "fonts", "OhWhale-oYZq.ttf");
     fontDir = fullfile(getenv("LOCALAPPDATA"), "Microsoft", "Windows", "Fonts");
     if ~isfolder(fontDir), mkdir(fontDir); end
@@ -1122,6 +1122,16 @@ start(gameTimer);
     %% Sound effects
     function p = makeSfx(file)
         p = [];
+        if ismac
+            % audioplayer crashes MATLAB on macOS when played from the timer,
+            % so on Mac just keep the file path and play it with afplay
+            if isfile(file)
+                p = string(file);
+            else
+                fprintf("Sound unavailable (%s): file not found\n", file);
+            end
+            return
+        end
         try
             [y, fs] = audioread(file);
             p = audioplayer(y, fs);
@@ -1132,7 +1142,13 @@ start(gameTimer);
 
     function playSfx(p)
         try
-            if ~isempty(p)
+            if isempty(p)
+                return
+            end
+            if isstring(p)
+                % Mac: macOS's own player, in the background so the game doesn't wait
+                system("killall afplay >/dev/null 2>&1; afplay """ + p + """ >/dev/null 2>&1 &");
+            else
                 stop(p);
                 play(p);
             end
