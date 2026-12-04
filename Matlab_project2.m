@@ -43,6 +43,24 @@ LEAVE_GRACE = 1;    % spot leave delay (s)
 CHECK = char(10004);
 CROSS = "X";
 
+%% Error reporting
+% Errors pop up in their own window and are saved to error_log.txt.
+% last_step.txt records what the game was doing, so if MATLAB itself crashes
+% the next launch shows the last step it reached.
+ERROR_LOG = fullfile(fileparts(mfilename("fullpath")), "error_log.txt");
+STEP_LOG = fullfile(fileparts(mfilename("fullpath")), "last_step.txt");
+errFig = [];
+errBox = [];
+lastErrKey = "";
+if isfile(STEP_LOG)
+    lastStep = strjoin(readlines(STEP_LOG), newline);
+    if ~startsWith(lastStep, "closed cleanly")
+        showMsg("Last run did not close cleanly - MATLAB probably crashed", ...
+            "Last step reached before the crash:" + newline + lastStep);
+    end
+end
+crumb("started");
+
 %% Colors
 C.abyss = [0.02 0.09 0.17];
 C.card  = [0.05 0.19 0.30];
@@ -425,7 +443,60 @@ start(gameTimer);
             gameTick();
         catch tickErr
             % Keep the game running if something unexpected goes wrong
-            fprintf("Game tick error: %s\n", tickErr.message);
+            showError("Game tick error", tickErr);
+        end
+    end
+
+    %% Error window: shows the full error report (newest on top) and logs it
+    function showError(where, err)
+        try
+            report = string(err.getReport("extended", "hyperlinks", "off"));
+        catch
+            report = string(err.message);
+        end
+        showMsg(where, report);
+    end
+
+    function showMsg(where, txt)
+        % The same error every tick only gets shown/logged once
+        key = where + txt;
+        if key == lastErrKey
+            return
+        end
+        lastErrKey = key;
+        stamp = string(datetime("now", "Format", "yyyy-MM-dd HH:mm:ss"));
+        full = stamp + "  -  " + where + newline + txt;
+        fprintf(2, "%s\n", full);
+        try
+            fid = fopen(ERROR_LOG, "a");
+            if fid >= 0
+                fprintf(fid, "%s\n\n", full);
+                fclose(fid);
+            end
+        catch
+        end
+        try
+            if isempty(errFig) || ~isvalid(errFig)
+                errFig = uifigure("Name", "Olm Cavern - ERROR", "Position", [120 120 760 420]);
+                g = uigridlayout(errFig, [1 1]);
+                errBox = uitextarea(g, "Editable", "off", "FontSize", 14, ...
+                    "FontName", "Courier New", "Value", "");
+            end
+            errBox.Value = [splitlines(full); "----------"; string(errBox.Value)];
+            figure(errFig);     % bring to front
+        catch
+        end
+    end
+
+    %% Breadcrumb: what the game is doing right now (survives a MATLAB crash)
+    function crumb(step)
+        try
+            fid = fopen(STEP_LOG, "w");
+            if fid >= 0
+                fprintf(fid, "%s\n%s\n", step, string(datetime("now", "Format", "yyyy-MM-dd HH:mm:ss")));
+                fclose(fid);
+            end
+        catch
         end
     end
 
@@ -442,6 +513,7 @@ start(gameTimer);
             fsBtn.UserData = [];
         end
         if key == "f11" || (key == "escape" && fig.WindowState == "fullscreen")
+            crumb("fullscreen button: switching from " + fig.WindowState);
             if fig.WindowState == "fullscreen"
                 fig.WindowState = "normal";
                 fsBtn.Text = "Main page fullscreen (F11)";
@@ -634,13 +706,16 @@ start(gameTimer);
 
                 elseif startsWith(PicoMsg, 'B1:')
                     % Start button
+                    crumb("button: received (state " + gameState + ")");
                     btnPresses = btnPresses + 1;
                     btnLbl.Text = sprintf("Start Button: pressed (%d)", btnPresses);
                     lastActivity = tic;
 
                     if gameState == "start" && startBeamOn
                         gameState = "playing";
+                        crumb("button: playing start sound");
                         playSfx(sfxSpot);
+                        crumb("button: start sound done, starting round");
                         history = zeros(1, SMOOTH_N);
                         roundTimer = tic;
                         % Back to back: started less than B2B_GAP s after the last round ended
@@ -657,6 +732,7 @@ start(gameTimer);
                         activeEvent = 0;
                         eventLeaving = false;
                         warnOn = false;
+                        crumb("button: round started (then drawing the screen)");
                     elseif gameState == "win" || gameState == "lose"
                         gameState = "start";
                     end
@@ -796,6 +872,10 @@ start(gameTimer);
                 return
             end
             fprintf("Lost connection: %s\n", err.message);
+            % Real disconnects are expected; anything else is a bug - show it
+            if ~startsWith(err.identifier, "Pico:")
+                showError("Game loop error (game was reset to start)", err);
+            end
             try
                 delete(PicoObj);
             catch
@@ -1153,7 +1233,7 @@ start(gameTimer);
                 play(p);
             end
         catch sndErr
-            fprintf("Could not play sound: %s\n", sndErr.message);
+            showError("Could not play sound", sndErr);
         end
     end
 
@@ -1219,6 +1299,7 @@ start(gameTimer);
         if isvalid(gameTimer)
             delete(gameTimer);
         end
+        crumb("closed cleanly");
         fprintf("Olm Cavern closed\n");
     end
 
