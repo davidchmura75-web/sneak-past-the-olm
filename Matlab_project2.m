@@ -22,12 +22,6 @@ NO_DATA_KICK = 3;   % seconds until soft reset
 NO_DATA_DROP = 8;   % seconds until reconnect
 ROUND_LOG = fullfile(fileparts(mfilename("fullpath")), "round_data.txt");
 LEADERBOARD = fullfile(fileparts(mfilename("fullpath")), "leaderboard.txt");
-SFX_DIR = fileparts(mfilename("fullpath"));
-SFX_CAUGHT = fullfile(SFX_DIR, "Caught.mp3");                  % olm catches you
-SFX_WIN = fullfile(SFX_DIR, "Ending like you won.mp3");        % reach the end
-SFX_SPOT = fullfile(SFX_DIR, "Secret Path and Start.mp3");     % secret spot + round start
-MUSIC_NAME = fullfile(fileparts(mfilename("fullpath")), "background_music"); % .mp3/.wav/.m4a/.ogg/.flac
-MUSIC_VOLUME = 0.4; % 0-1
 G = 9.81;           % 1g = shorted sensor
 SHORT_TOL = 0.05;   % 1g tolerance
 SHORT_WIN = 100;    % readings checked
@@ -72,20 +66,6 @@ C.gold  = [1.00 0.80 0.35];
 C.red   = [1.00 0.25 0.25];
 C.blue  = [0.35 0.65 1.00];
 
-%% Font
-% Oh Whale (fonts/OhWhale-oYZq.ttf)
-FONT = "Oh Whale";
-if ispc && ~any(strcmp(listfonts, FONT))   % Windows-only install (Mac: double-click the .ttf in fonts/)
-    fontSrc = fullfile(fileparts(mfilename("fullpath")), "fonts", "OhWhale-oYZq.ttf");
-    fontDir = fullfile(getenv("LOCALAPPDATA"), "Microsoft", "Windows", "Fonts");
-    if ~isfolder(fontDir), mkdir(fontDir); end
-    fontDst = fullfile(fontDir, "OhWhale-oYZq.ttf");
-    copyfile(fontSrc, fontDst);
-    system("reg add ""HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts"" " + ...
-        "/v ""Oh Whale (TrueType)"" /t REG_SZ /d """ + fontDst + """ /f");
-    warning("Installed the Oh Whale font - restart MATLAB if it doesn't show up.");
-end
-
 %% Main page window
 % Use second monitor
 mons = get(groot, "MonitorPositions");
@@ -111,7 +91,7 @@ aRoot = uigridlayout(adminFig, [6 2], ...
     "BackgroundColor", C.abyss);
 
 adminTtl = uilabel(aRoot, "Text", "ADMIN  -  Olm Cavern", ...
-    "FontName", FONT, "FontSize", 24,"FontWeight", "bold", "FontColor", C.aqua);
+    "FontSize", 24, "FontWeight", "bold", "FontColor", C.aqua);
 adminTtl.Layout.Row = 1; adminTtl.Layout.Column = [1 2];
 
 % Main page preview
@@ -262,7 +242,7 @@ for k = 1:2
         "BackgroundColor", C.abyss);
 
     titles(k) = uilabel(grid, "Text", "OLM CAVERN  -  Vibration Detection", ...
-        "FontName", FONT, "FontSize", 28, "FontWeight", "bold", "FontColor", C.aqua);
+        "FontSize", 28, "FontWeight", "bold", "FontColor", C.aqua);
     titles(k).Layout.Row = 2; titles(k).Layout.Column = [2 3];
 
     % Drawn by me fr
@@ -275,7 +255,7 @@ for k = 1:2
     gaugeCol.Layout.Row = 3; gaugeCol.Layout.Column = 3;
 
     dialLbls(k) = uilabel(gaugeCol, "Text", sprintf("OLM ALERT METER\n100%% = olm wakes up"), ...
-        "FontName", FONT, "FontSize", 18, "FontWeight", "bold", "FontColor", C.gold, ...
+        "FontSize", 18, "FontWeight", "bold", "FontColor", C.gold, ...
         "HorizontalAlignment", "center", "VerticalAlignment", "bottom", "WordWrap", "on");
     dialLbls(k).Layout.Row = 1;
 
@@ -286,14 +266,14 @@ for k = 1:2
     gauges(k).Layout.Row = 2;
 
     warnLbls(k) = uilabel(gaugeCol, "Text", "The olm feels your vibrations!", ...
-        "FontName", FONT, "FontSize", 18, "FontWeight", "bold", "FontColor", C.coral, ...
+        "FontSize", 18, "FontWeight", "bold", "FontColor", C.coral, ...
         "HorizontalAlignment", "center", "VerticalAlignment", "top", "WordWrap", "on", ...
         "Visible", "off");
     warnLbls(k).Layout.Row = 3;
 
     % Short reminder (full instructions are on the start page)
     instrLbls(k) = uilabel(grid, "Text", "Move gently & find the secret spots!", ...
-        "FontName", FONT, "FontSize", 18, "FontWeight", "bold", "FontColor", C.text, ...
+        "FontSize", 18, "FontWeight", "bold", "FontColor", C.text, ...
         "HorizontalAlignment", "center", "WordWrap", "on");
     instrLbls(k).Layout.Row = 4; instrLbls(k).Layout.Column = [2 3];
 
@@ -327,11 +307,11 @@ for k = 1:2
                 "Padding", 0, "RowSpacing", 2, "BackgroundColor", scrBg(s,:));
             lbCol.Layout.Column = 2;
             spotsLbls(k) = uilabel(lbCol, "Text", "", "Interpreter", "html", ...
-                "FontName", FONT, "FontSize", 30, "FontColor", C.text, ...
+                "FontSize", 30, "FontColor", C.text, ...
                 "HorizontalAlignment", "left", "VerticalAlignment", "bottom");
             spotsLbls(k).Layout.Row = 1;
             lbLbls(k) = uilabel(lbCol, "Text", "", "Interpreter", "html", ...
-                "FontName", FONT, "FontSize", 22, "FontColor", C.text, ...
+                "FontSize", 22, "FontColor", C.text, ...
                 "HorizontalAlignment", "left", "VerticalAlignment", "top");
             lbLbls(k).Layout.Row = 2;
         else
@@ -339,14 +319,14 @@ for k = 1:2
             olm.Layout.Row = 2;
         end
 
-        bigLbls(k,s) = uilabel(gl, "Text", scrTitle(s), "FontName", FONT, "FontSize", 80, ...
+        bigLbls(k,s) = uilabel(gl, "Text", scrTitle(s), "FontSize", 80, ...
             "FontWeight", "bold", "FontColor", scrColor(s,:), ...
             "HorizontalAlignment", "center", "VerticalAlignment", "bottom");
         bigLbls(k,s).Layout.Row = ttlRow;
-        subLbls(k,s) = uilabel(gl, "Text", scrSub(s), "FontName", FONT, "FontSize", 22, ...
+        subLbls(k,s) = uilabel(gl, "Text", scrSub(s), "FontSize", 22, ...
             "FontWeight", "bold", "FontColor", C.text, "HorizontalAlignment", "center", "WordWrap", "on");
         subLbls(k,s).Layout.Row = ttlRow + 1;
-        hints(k,s) = uilabel(gl, "Text", "Move to start", "FontName", FONT, "FontSize", 24, ...
+        hints(k,s) = uilabel(gl, "Text", "Move to start", "FontSize", 24, ...
             "FontWeight", "bold", "FontColor", C.gold, "HorizontalAlignment", "center", ...
             "VerticalAlignment", "top", "WordWrap", "on");
         hints(k,s).Layout.Row = ttlRow + 2;
@@ -399,14 +379,6 @@ board = loadBoard();
 % Short detection
 stuckHist = false(1, SHORT_WIN);
 shorting = false;
-
-% Sound effects
-sfxCaught = makeSfx(SFX_CAUGHT);
-sfxWin = makeSfx(SFX_WIN);
-sfxSpot = makeSfx(SFX_SPOT);
-
-% Background music (none until a background_music file is added)
-musicPlayer = makeMusicPlayer();
 
 % Back to back
 lastRoundEnd = lastLoggedEnd();
@@ -560,11 +532,6 @@ start(gameTimer);
             set(hints(:,2:3), "Text", "Bring the prey back to the start to reset", "FontColor", C.red);
         end
 
-        % Keep the background music looping
-        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
-            play(musicPlayer);
-        end
-
         % "The olm feels your vibrations" - stays WARN_HOLD seconds after the meter drops
         if warnOn && (gameState ~= "playing" || toc(lastWarn) > WARN_HOLD)
             warnOn = false;
@@ -703,7 +670,6 @@ start(gameTimer);
                     if gameState == "playing" && gaugeVal >= 100
                         gameState = "lose";
                         lastActivity = tic;   % start idle countdown on lose screen
-                        playSfx(sfxCaught);
                         logRound("lose");
                     end
 
@@ -716,9 +682,6 @@ start(gameTimer);
 
                     if gameState == "start" && startBeamOn
                         gameState = "playing";
-                        crumb("button: playing start sound");
-                        playSfx(sfxSpot);
-                        crumb("button: start sound done, starting round");
                         history = zeros(1, SMOOTH_N);
                         roundTimer = tic;
                         % Back to back: started less than B2B_GAP s after the last round ended
@@ -772,7 +735,6 @@ start(gameTimer);
                         endLbl.Text = "End Beam: part on";
                         if gameState == "playing"
                             gameState = "win";
-                            playSfx(sfxWin);
                             lastActivity = tic;   % start idle countdown on win screen
                             logRound("win");
                             addWinner(toc(roundTimer));
@@ -1144,7 +1106,6 @@ start(gameTimer);
     %% Special events: show the event page and run its effect
     % Only called the first time a spot is found each round
     function startSpecialEvent(n)
-        playSfx(sfxSpot);
         activeEvent = n;
         eventLeaving = false;
         spotsFound(n) = true;
@@ -1223,64 +1184,6 @@ start(gameTimer);
         end
     end
 
-    %% Sound effects
-    function p = makeSfx(file)
-        p = [];
-        if ismac
-            % audioplayer crashes MATLAB on macOS when played from the timer,
-            % so on Mac just keep the file path and play it with afplay
-            if isfile(file)
-                p = string(file);
-            else
-                fprintf("Sound unavailable (%s): file not found\n", file);
-            end
-            return
-        end
-        try
-            [y, fs] = audioread(file);
-            p = audioplayer(y, fs);
-        catch sndErr
-            fprintf("Sound unavailable (%s): %s\n", file, sndErr.message);
-        end
-    end
-
-    function playSfx(p)
-        try
-            if isempty(p)
-                return
-            end
-            if isstring(p)
-                % Mac: macOS's own player, in the background so the game doesn't wait
-                system("killall afplay >/dev/null 2>&1; afplay """ + p + """ >/dev/null 2>&1 &");
-            else
-                stop(p);
-                play(p);
-            end
-        catch sndErr
-            showError("Could not play sound", sndErr);
-        end
-    end
-
-    %% Background music: first background_music.* file found, looped by gameTick
-    function p = makeMusicPlayer()
-        p = [];
-        for ext = [".mp3", ".wav", ".m4a", ".ogg", ".flac"]
-            f = MUSIC_NAME + ext;
-            if ~isfile(f)
-                continue
-            end
-            try
-                [y, fs] = audioread(f);
-                p = audioplayer(single(y * MUSIC_VOLUME), fs);
-                fprintf("Background music: %s\n", f);
-            catch musErr
-                fprintf("Could not load music %s: %s\n", f, musErr.message);
-            end
-            return
-        end
-        fprintf("No background music - add background_music.mp3 (or .wav) next to the game\n");
-    end
-
     %% When the last round in round_data.txt ended (so back to back works across restarts)
     function t = lastLoggedEnd()
         t = NaT;
@@ -1301,13 +1204,6 @@ start(gameTimer);
         if gameState == "playing"
             logRound("quit");
             gameState = "start";
-        end
-        try
-            if ~isempty(musicPlayer)
-                stop(musicPlayer);
-                musicPlayer = [];
-            end
-        catch
         end
         if ~isempty(PicoObj)
             try
