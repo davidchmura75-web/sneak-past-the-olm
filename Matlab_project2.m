@@ -400,15 +400,13 @@ board = loadBoard();
 stuckHist = false(1, SHORT_WIN);
 shorting = false;
 
-% AUDIO DISABLED FOR NOW (was crashing on Mac) - uncomment these and the
-% playSfx / musicPlayer lines below to turn sound back on
 % Sound effects
-% sfxCaught = makeSfx(SFX_CAUGHT);
-% sfxWin = makeSfx(SFX_WIN);
-% sfxSpot = makeSfx(SFX_SPOT);
+sfxCaught = makeSfx(SFX_CAUGHT);
+sfxWin = makeSfx(SFX_WIN);
+sfxSpot = makeSfx(SFX_SPOT);
 
 % Background music (none until a background_music file is added)
-% musicPlayer = makeMusicPlayer();
+musicPlayer = makeMusicPlayer();
 
 % Back to back
 lastRoundEnd = lastLoggedEnd();
@@ -562,10 +560,10 @@ start(gameTimer);
             set(hints(:,2:3), "Text", "Bring the prey back to the start to reset", "FontColor", C.red);
         end
 
-        % Keep the background music looping (AUDIO DISABLED)
-        % if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
-        %     play(musicPlayer);
-        % end
+        % Keep the background music looping
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+            play(musicPlayer);
+        end
 
         % "The olm feels your vibrations" - stays WARN_HOLD seconds after the meter drops
         if warnOn && (gameState ~= "playing" || toc(lastWarn) > WARN_HOLD)
@@ -705,7 +703,7 @@ start(gameTimer);
                     if gameState == "playing" && gaugeVal >= 100
                         gameState = "lose";
                         lastActivity = tic;   % start idle countdown on lose screen
-                        % playSfx(sfxCaught);   % AUDIO DISABLED
+                        playSfx(sfxCaught);
                         logRound("lose");
                     end
 
@@ -719,7 +717,7 @@ start(gameTimer);
                     if gameState == "start" && startBeamOn
                         gameState = "playing";
                         crumb("button: playing start sound");
-                        % playSfx(sfxSpot);   % AUDIO DISABLED
+                        playSfx(sfxSpot);
                         crumb("button: start sound done, starting round");
                         history = zeros(1, SMOOTH_N);
                         roundTimer = tic;
@@ -774,7 +772,7 @@ start(gameTimer);
                         endLbl.Text = "End Beam: part on";
                         if gameState == "playing"
                             gameState = "win";
-                            % playSfx(sfxWin);   % AUDIO DISABLED
+                            playSfx(sfxWin);
                             lastActivity = tic;   % start idle countdown on win screen
                             logRound("win");
                             addWinner(toc(roundTimer));
@@ -1146,7 +1144,7 @@ start(gameTimer);
     %% Special events: show the event page and run its effect
     % Only called the first time a spot is found each round
     function startSpecialEvent(n)
-        % playSfx(sfxSpot);   % AUDIO DISABLED
+        playSfx(sfxSpot);
         activeEvent = n;
         eventLeaving = false;
         spotsFound(n) = true;
@@ -1304,14 +1302,13 @@ start(gameTimer);
             logRound("quit");
             gameState = "start";
         end
-        % AUDIO DISABLED
-        % try
-        %     if ~isempty(musicPlayer)
-        %         stop(musicPlayer);
-        %         musicPlayer = [];
-        %     end
-        % catch
-        % end
+        try
+            if ~isempty(musicPlayer)
+                stop(musicPlayer);
+                musicPlayer = [];
+            end
+        catch
+        end
         if ~isempty(PicoObj)
             try
                 writeline(PicoObj, "a0");

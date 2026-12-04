@@ -1,0 +1,1397 @@
+2026-12-03 19:46:17  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.handlers.indexing.parseInfoFromDocument (line 7)
+    codeData = matlabls.internal.computeCodeData(code, filePath, analysisLimit);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:19  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.codeanalyzer.internal.analyzeCode (line 24)
+            builtinResult = matlab.codeanalyzer.internal.analyzeParsableCodeBuiltin(convertStringsToChars(code));
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.internal.getSectionData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.handlers.indexing.parseInfoFromDocument (line 7)
+    codeData = matlabls.internal.computeCodeData(code, filePath, analysisLimit);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:19  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.codeanalyzer.internal.CodeStructure.createCodeStructures (line 38)
+                array(i) = matlab.codeanalyzer.internal.CodeStructure(blocks(i));
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.codeanalyzer.internal.Analysis (line 40)
+            obj.CodeStructures = matlab.codeanalyzer.internal.CodeStructure.createCodeStructures(builtinResult.blocks);
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.codeanalyzer.internal.analyzeCode (line 33)
+    analysis = matlab.codeanalyzer.internal.Analysis(builtinResult);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.internal.getSectionData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.handlers.indexing.parseInfoFromDocument (line 7)
+    codeData = matlabls.internal.computeCodeData(code, filePath, analysisLimit);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:19  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.codeanalyzer.internal.IdentifierInfo (line 52)
+            obj.StartLines = info.startLines(:)';
+            ^^^^^^^^^^^^^^
+Error in matlab.codeanalyzer.internal.IdentifierInfo.createIdentifierInfoArray (line 107)
+                    array(end+1) = matlab.codeanalyzer.internal.IdentifierInfo(name, infos(j));
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.codeanalyzer.internal.Analysis (line 42)
+            obj.IdentifierInfo = matlab.codeanalyzer.internal.IdentifierInfo.createIdentifierInfoArray(builtinResult.identifierInfo);
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.codeanalyzer.internal.analyzeCode (line 33)
+    analysis = matlab.codeanalyzer.internal.Analysis(builtinResult);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.internal.getSectionData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.handlers.indexing.parseInfoFromDocument (line 7)
+    codeData = matlabls.internal.computeCodeData(code, filePath, analysisLimit);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:19  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in tabular/dotParenReference (line 41)
+    varIndex = find(matches(t.varDim.labels,varName));
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.internal.getSectionData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.handlers.indexing.parseInfoFromDocument (line 7)
+    codeData = matlabls.internal.computeCodeData(code, filePath, analysisLimit);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:19  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in append (line 16)
+        if ~ischar(txt) || any(cellfun('isclass', varargin, 'cell'))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.handlers.indexing.parseInfoFromDocument (line 7)
+    codeData = matlabls.internal.computeCodeData(code, filePath, analysisLimit);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:19  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in collect_qualifiers (line 35)
+    if is_qual( pth )
+       ^^^^^^^^^^^^^^
+Error in mtree/pathit (line 60)
+        [j,flag,pth] = collect_qualifiers(pth, ipath, dots, j);
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in mtree/restrict (line 25)
+    [II,ipath,flag,rest] = pathit( o, I, ipath );
+                           ^^^^^^^^^^^^^^^^^^^^^
+Error in mtree/mtfind (line 36)
+        a = restrict( a, varargin{i}, varargin{i+1} );
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.handlers.indexing.parseInfoFromDocument (line 7)
+    codeData = matlabls.internal.computeCodeData(code, filePath, analysisLimit);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:20  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.handlers.indexing.parseInfoFromDocument (line 7)
+    codeData = matlabls.internal.computeCodeData(code, filePath, analysisLimit);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:20  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in mtree/trueparent (line 8)
+    oo = makeAttrib( o, II );
+         ^^^^^^^^^^^^^^^^^^^
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.handlers.indexing.parseInfoFromDocument (line 7)
+    codeData = matlabls.internal.computeCodeData(code, filePath, analysisLimit);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:20  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.internal.parseConditionalBlocks
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.handlers.indexing.parseInfoFromDocument (line 7)
+    codeData = matlabls.internal.computeCodeData(code, filePath, analysisLimit);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:20  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:20  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.internal.codeanalyzer.getMessages (line 16)
+mlntMsg = mlintmex( args{:} );
+          ^^^^^^^^^^^^^^^^^^^
+Error in checkcode (line 29)
+        mlntMsg = matlab.internal.codeanalyzer.getMessages( parser );
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.handlers.linting.getLintData (line 6)
+    lintData = checkcode('-text', code, fileName, '-id', '-severity', '-fix', '-string');
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:20  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.codeanalyzer.internal.analyzeCode (line 24)
+            builtinResult = matlab.codeanalyzer.internal.analyzeParsableCodeBuiltin(convertStringsToChars(code));
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.internal.getFoldingRanges
+
+Error in matlabls.handlers.folding.getFoldingRanges (line 6)
+    foldingRanges = matlabls.internal.getFoldingRanges(code);
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:20  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.ui.internal.controller.platformhost.DivFigurePlatformHost/handleMessage (line 206)
+                this.UpdatesFromClientImpl.figureDeactivated(); % react to window deactivation on client
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.ui.internal.controller.platformhost.DivFigurePlatformHost>@(data)this.handleMessage(data) (line 119)
+            this.SubscriptionId = message.subscribe(this.CtsChannel, @(data)this.handleMessage(data));
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^
+Error in message.subscribe
+
+Error in message.internal.executeCallback
+
+2026-12-03 19:46:20  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:22  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.codeanalyzer.internal.analyzeCode (line 24)
+            builtinResult = matlab.codeanalyzer.internal.analyzeParsableCodeBuiltin(convertStringsToChars(code));
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.internal.getSectionData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.handlers.indexing.parseInfoFromDocument (line 7)
+    codeData = matlabls.internal.computeCodeData(code, filePath, analysisLimit);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:23  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in mtree/mtfind (line 32)
+    for i=1:2:na
+    ^
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.handlers.indexing.parseInfoFromDocument (line 7)
+    codeData = matlabls.internal.computeCodeData(code, filePath, analysisLimit);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:23  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.handlers.indexing.parseInfoFromDocument (line 7)
+    codeData = matlabls.internal.computeCodeData(code, filePath, analysisLimit);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:23  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.handlers.indexing.parseInfoFromDocument (line 7)
+    codeData = matlabls.internal.computeCodeData(code, filePath, analysisLimit);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:23  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in mtree/select (line 12)
+    o.IX = false( 1, o.n );
+    ^^^^
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.handlers.indexing.parseInfoFromDocument (line 7)
+    codeData = matlabls.internal.computeCodeData(code, filePath, analysisLimit);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:23  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.internal.parseConditionalBlocks
+
+Error in matlabls.internal.computeCodeData
+
+Error in matlabls.handlers.indexing.parseInfoFromDocument (line 7)
+    codeData = matlabls.internal.computeCodeData(code, filePath, analysisLimit);
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:23  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:23  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.internal.codeanalyzer.getMessages (line 16)
+mlntMsg = mlintmex( args{:} );
+          ^^^^^^^^^^^^^^^^^^^
+Error in checkcode (line 29)
+        mlntMsg = matlab.internal.codeanalyzer.getMessages( parser );
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.handlers.linting.getLintData (line 6)
+    lintData = checkcode('-text', code, fileName, '-id', '-severity', '-fix', '-string');
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:24  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.codeanalyzer.internal.analyzeCode (line 24)
+            builtinResult = matlab.codeanalyzer.internal.analyzeParsableCodeBuiltin(convertStringsToChars(code));
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabls.internal.getFoldingRanges
+
+Error in matlabls.handlers.folding.getFoldingRanges (line 6)
+    foldingRanges = matlabls.internal.getFoldingRanges(code);
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:24  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:37  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.transportlib.internal.DataReceivedHandlerMixin/valuesWrittenUpdated
+
+Error in matlabshared.transportlib.internal.DataReceivedHandlerMixin>@(src,evt)objWeakReference.Handle.valuesWrittenUpdated(src,evt)
+
+Error in matlabshared.asyncio.internal.Channel/onPropertyChanged (line 647)
+            obj.(name) = value;
+            ^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onPropertyChanged(data.Name,data.Value) (line 530)
+                                                         @(source, data) objWeakRef.Handle.onPropertyChanged(data.Name, data.Value));
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:37  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:38  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel/onDataReceived (line 668)
+                    notify(obj.InputStream, 'DataWritten', ...
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onDataReceived() (line 555)
+                                                          @(source, data) objWeakRef.Handle.onDataReceived());
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:38  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:43  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel/onPropertyChanged (line 647)
+            obj.(name) = value;
+            ^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onPropertyChanged(data.Name,data.Value) (line 530)
+                                                         @(source, data) objWeakRef.Handle.onPropertyChanged(data.Name, data.Value));
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:43  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:56  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onPropertyChanged(data.Name,data.Value) (line 530)
+                                                         @(source, data) objWeakRef.Handle.onPropertyChanged(data.Name, data.Value));
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:56  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:56  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.DataEventInfo
+
+Error in matlabshared.asyncio.internal.Channel/onDataReceived (line 669)
+                           matlabshared.asyncio.internal.DataEventInfo(count));
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onDataReceived() (line 555)
+                                                          @(source, data) objWeakRef.Handle.onDataReceived());
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:46:56  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:00  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel/onPropertyChanged (line 647)
+            obj.(name) = value;
+            ^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onPropertyChanged(data.Name,data.Value) (line 530)
+                                                         @(source, data) objWeakRef.Handle.onPropertyChanged(data.Name, data.Value));
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:00  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:08  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onPropertyChanged(data.Name,data.Value) (line 530)
+                                                         @(source, data) objWeakRef.Handle.onPropertyChanged(data.Name, data.Value));
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:08  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:08  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel/onPropertyChanged (line 647)
+            obj.(name) = value;
+            ^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onPropertyChanged(data.Name,data.Value) (line 530)
+                                                         @(source, data) objWeakRef.Handle.onPropertyChanged(data.Name, data.Value));
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:08  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel/onDataReceived (line 669)
+                           matlabshared.asyncio.internal.DataEventInfo(count));
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onDataReceived() (line 555)
+                                                          @(source, data) objWeakRef.Handle.onDataReceived());
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:08  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:08  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.DataEventInfo
+
+Error in matlabshared.asyncio.internal.Channel/onDataReceived (line 669)
+                           matlabshared.asyncio.internal.DataEventInfo(count));
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onDataReceived() (line 555)
+                                                          @(source, data) objWeakRef.Handle.onDataReceived());
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:09  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:24  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel/onPropertyChanged (line 647)
+            obj.(name) = value;
+            ^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onPropertyChanged(data.Name,data.Value) (line 530)
+                                                         @(source, data) objWeakRef.Handle.onPropertyChanged(data.Name, data.Value));
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:25  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:27  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onDataReceived() (line 555)
+                                                          @(source, data) objWeakRef.Handle.onDataReceived());
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:27  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:27  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel/onDataReceived (line 668)
+                    notify(obj.InputStream, 'DataWritten', ...
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onDataReceived() (line 555)
+                                                          @(source, data) objWeakRef.Handle.onDataReceived());
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:28  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:28  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.transportlib.internal.DataReceivedHandlerMixin>@(src,evt)objWeakReference.Handle.valuesWrittenUpdated(src,evt)
+
+Error in matlabshared.asyncio.internal.Channel/onPropertyChanged (line 647)
+            obj.(name) = value;
+            ^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onPropertyChanged(data.Name,data.Value) (line 530)
+                                                         @(source, data) objWeakRef.Handle.onPropertyChanged(data.Name, data.Value));
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:28  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:34  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel/onDataReceived (line 669)
+                           matlabshared.asyncio.internal.DataEventInfo(count));
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onDataReceived() (line 555)
+                                                          @(source, data) objWeakRef.Handle.onDataReceived());
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:34  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:35  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel/onDataReceived (line 668)
+                    notify(obj.InputStream, 'DataWritten', ...
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onDataReceived() (line 555)
+                                                          @(source, data) objWeakRef.Handle.onDataReceived());
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:35  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:40  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.DataEventInfo
+
+Error in matlabshared.asyncio.internal.Channel/onDataReceived (line 669)
+                           matlabshared.asyncio.internal.DataEventInfo(count));
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onDataReceived() (line 555)
+                                                          @(source, data) objWeakRef.Handle.onDataReceived());
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:40  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:45  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel/onPropertyChanged (line 647)
+            obj.(name) = value;
+            ^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onPropertyChanged(data.Name,data.Value) (line 530)
+                                                         @(source, data) objWeakRef.Handle.onPropertyChanged(data.Name, data.Value));
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:45  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:47  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.ui.internal.controller.platformhost.DivFigurePlatformHost/handleMessage (line 208)
+                this.UpdatesFromClientImpl.windowClosed(); % execute CloseRequestFcn on Model
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlab.ui.internal.controller.platformhost.DivFigurePlatformHost>@(data)this.handleMessage(data) (line 119)
+            this.SubscriptionId = message.subscribe(this.CtsChannel, @(data)this.handleMessage(data));
+                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^
+Error in message.subscribe
+
+Error in message.internal.executeCallback
+
+2026-12-03 19:47:47  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:48  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel/onDataReceived (line 668)
+                    notify(obj.InputStream, 'DataWritten', ...
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in matlabshared.asyncio.internal.Channel>@(source,data)objWeakRef.Handle.onDataReceived() (line 555)
+                                                          @(source, data) objWeakRef.Handle.onDataReceived());
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2026-12-03 19:47:48  -  Game tick error
+Unrecognized function or variable 'musicPlayer'.
+
+Error in Matlab_project2/gameTick (line 564)
+        if ~isempty(musicPlayer) && ~isplaying(musicPlayer)
+                    ^^^^^^^^^^^
+Error in Matlab_project2/safeTick (line 444)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 432)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
