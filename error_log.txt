@@ -1450,3 +1450,23 @@ button: received (state start)
 2026-12-03 20:14:41
 
 
+2026-12-04 09:24:22  -  Last run did not close cleanly - MATLAB probably crashed
+Last step reached before the crash:
+button: received (state start)
+2026-12-03 20:28:30
+
+
+2026-12-04 09:32:06  -  Game loop error (game was reset to start)
+Error using Matlab_project2/gameTick (line 797)
+Invalid operation. Object must be connected to the serial port.
+
+Error in Matlab_project2/safeTick (line 417)
+            gameTick();
+            ^^^^^^^^^^
+Error in Matlab_project2>@(~,~)safeTick() (line 405)
+    "TimerFcn", @(~, ~) safeTick(), ...
+                        ^^^^^^^^^^
+Error in timer/timercb (line 90)
+                feval(val{1}, obj, eventStruct, val{2:end});
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
