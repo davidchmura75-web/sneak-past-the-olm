@@ -35,6 +35,7 @@ SMOOTH_N = 6;       % readings averaged
 WARN_PCT = 70;      % warning at %
 WARN_HOLD = 3;      % warning hold (s)
 LEAVE_GRACE = 1;    % spot leave delay (s)
+FACT_MIN = 3;       % secret spot fact page shows at least this long (s)
 CHECK = char(10004);
 CROSS = "X";
 
@@ -127,6 +128,7 @@ endLbl.Layout.Row = 2; endLbl.Layout.Column = 2;
 eventLamps = gobjects(1, NUM_EVENTS);
 eventLbls  = gobjects(1, NUM_EVENTS);
 eventHits  = zeros(1, NUM_EVENTS);   % times each event fired this session
+eventBeamOn = false(1, NUM_EVENTS);  % part currently on each spot's beam
 for e = 1:NUM_EVENTS
     eventLamps(e) = uilamp(sg, "Color", C.glow);
     eventLamps(e).Layout.Row = 2 + e; eventLamps(e).Layout.Column = 1;
@@ -360,6 +362,8 @@ warnOn = false;
 lastWarn = tic;
 eventLeaving = false;
 leaveTimer = tic;
+eventShown = tic;       % when the current fact page went up
+eventQueue = [];        % spots found while another fact was still up
 
 vibes = 0.0;
 vibPct = 0.0;           % 0-100
@@ -539,12 +543,18 @@ start(gameTimer);
         end
         set(warnLbls, "Visible", warnOn);
 
-        % Special event pages stay up only while the part is on that spot's beam
-        % (they're cleared the moment the beam reports clear, or if the round ended)
-        if activeEvent > 0 && (gameState ~= "playing" || ...
+        % Special event pages stay up while the part is on that spot's beam, and always
+        % for at least FACT_MIN seconds so the fact can be read. The game keeps running
+        % underneath (vibration, end beam, other spots) the whole time.
+        if activeEvent > 0 && toc(eventShown) >= FACT_MIN && (gameState ~= "playing" || ...
                 (eventLeaving && toc(leaveTimer) > LEAVE_GRACE))
             activeEvent = 0;
             eventLeaving = false;
+            % Now show any spot that was found while this fact was up
+            if ~isempty(eventQueue)
+                showEvent(eventQueue(1));
+                eventQueue(1) = [];
+            end
         end
         for ev = 1:NUM_EVENTS
             set(screens(:,4+ev), "Visible", activeEvent == ev);
@@ -698,6 +708,7 @@ start(gameTimer);
                         spotsFound = false(1, NUM_EVENTS);
                         activeEvent = 0;
                         eventLeaving = false;
+                        eventQueue = [];
                         warnOn = false;
                         crumb("button: round started (then drawing the screen)");
                     elseif gameState == "win" || gameState == "lose"
@@ -739,7 +750,7 @@ start(gameTimer);
                             lastActivity = tic;   % start idle countdown on win screen
                             logRound("win");
                             addWinner(toc(roundTimer));
-                            activeEvent = 0;
+                            eventQueue = [];    % round over - only the fact already up finishes
                         end
                     else
                         endLamp.Color = C.glow;
@@ -753,6 +764,7 @@ start(gameTimer);
                         continue    % garbled message
                     end
                     evNum = vals(1) - 3;
+                    eventBeamOn(evNum) = vals(2) == 1;
                     if vals(2) == 1
                         eventLamps(evNum).Color = C.coral;
                         eventLbls(evNum).Text = sprintf("Event %d Beam: part on", evNum);
@@ -863,6 +875,8 @@ start(gameTimer);
                 logRound("disconnected");
             end
             gameState = "start";
+            activeEvent = 0;        % Pico lost - drop any fact page right away
+            eventQueue = [];
             set(hints(:,4), "Text", "Searching...");
             set(statusLbl, "Text", "Pico lost - searching...", "FontColor", C.coral);
             return
@@ -1107,15 +1121,27 @@ start(gameTimer);
     %% Special events: show the event page and run its effect
     % Only called the first time a spot is found each round
     function startSpecialEvent(n)
-        activeEvent = n;
-        eventLeaving = false;
         spotsFound(n) = true;
         eventHits(n) = eventHits(n) + 1;
-        set(hints(:,4+n), "Text", sprintf("Spots found: %d of %d  -  leave the spot to go back to the cave", ...
-            nnz(spotsFound), NUM_EVENTS));
         fprintf("Special event %d triggered (%.1f s into the round, %d total)\n", ...
             n, toc(roundTimer), eventHits(n));
         onSpecialEvent(n);
+        if activeEvent > 0 && toc(eventShown) < FACT_MIN
+            eventQueue(end+1) = n;  % let the fact already up finish its FACT_MIN first
+        else
+            showEvent(n);
+        end
+    end
+
+    %% Special events: put a spot's fact page up (stays at least FACT_MIN seconds)
+    function showEvent(n)
+        activeEvent = n;
+        eventShown = tic;
+        % A queued spot's part may already have moved on - then it leaves after FACT_MIN
+        eventLeaving = ~eventBeamOn(n);
+        leaveTimer = tic;
+        set(hints(:,4+n), "Text", sprintf("Spots found: %d of %d  -  leave the spot to go back to the cave", ...
+            nnz(spotsFound), NUM_EVENTS));
     end
 
     %% Special events: put any extra effect for each spot here
