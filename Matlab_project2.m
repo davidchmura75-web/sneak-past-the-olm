@@ -28,7 +28,7 @@ SHORT_TOL = 0.05;   % 1g tolerance
 SHORT_WIN = 100;    % readings checked
 SHORT_HITS = 10;    % 1g readings = shorting
 LB_SHOW = 5;        % leaderboard places
-B2B_GAP = 20;       % back to back gap (s)
+B2B_GAP = 30;       % back to back gap (s) - win/lose screen also stays up this long
 NUM_EVENTS = 3;     % secret spots
 SPOT_BONUS = 10;    % seconds off per spot
 SMOOTH_N = 6;       % readings averaged
@@ -572,7 +572,12 @@ start(gameTimer);
             end
         end
         if gameState == "win" || gameState == "lose"
-            idleLbl.Text = sprintf("Idle: %.0f s (resets at %d s)", toc(lastActivity), IDLE_TIMEOUT);
+            if inResultHold()
+                idleLbl.Text = sprintf("Holding %s screen: %.0f of %d s", gameState, ...
+                    seconds(datetime("now") - lastRoundEnd), B2B_GAP);
+            else
+                idleLbl.Text = sprintf("Idle: %.0f s (resets at %d s)", toc(lastActivity), IDLE_TIMEOUT);
+            end
         else
             idleLbl.Text = "Idle: -- (only on win/lose)";
         end
@@ -721,16 +726,12 @@ start(gameTimer);
                     if ~isscalar(beamVal)
                         continue    % garbled message
                     end
-                    wasOnStart = startBeamOn;
                     startBeamOn = beamVal == 1;
+                    % (prey back on the start after a round is handled at the end of the tick,
+                    % once the win/lose screen's B2B_GAP hold is over)
                     if startBeamOn
                         startLamp.Color = C.coral;
                         startLbl.Text = "Start Beam: part on";
-                        % Prey brought back to the start after a round - reset to the start screen
-                        if ~wasOnStart && (gameState == "win" || gameState == "lose")
-                            gameState = "start";
-                            lastActivity = tic;
-                        end
                     else
                         startLamp.Color = C.glow;
                         startLbl.Text = "Start Beam: clear";
@@ -882,9 +883,13 @@ start(gameTimer);
             return
         end
 
-        % Idle reset
-        if (gameState == "win" || gameState == "lose") && toc(lastActivity) > IDLE_TIMEOUT
+        % Win/lose screen stays up for B2B_GAP seconds after the round ends, even with
+        % the prey back on the start beam. After that, the prey on the start beam or
+        % going idle resets to the start screen. (The start button still resets any time.)
+        if (gameState == "win" || gameState == "lose") && ~inResultHold() && ...
+                (startBeamOn || toc(lastActivity) > IDLE_TIMEOUT)
             gameState = "start";
+            lastActivity = tic;
             history = zeros(1, SMOOTH_N);
         end
 
@@ -1209,6 +1214,11 @@ start(gameTimer);
                 fprintf("Accelerometer readings back to normal\n");
             end
         end
+    end
+
+    %% True for the first B2B_GAP seconds after a round ended (win/lose screen held up)
+    function tf = inResultHold()
+        tf = seconds(datetime("now") - lastRoundEnd) < B2B_GAP;    % NaT (no rounds yet) -> false
     end
 
     %% When the last round in round_data.txt ended (so back to back works across restarts)
