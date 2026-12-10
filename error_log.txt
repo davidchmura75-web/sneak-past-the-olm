@@ -1470,3 +1470,9 @@ Error in timer/timercb (line 90)
                 feval(val{1}, obj, eventStruct, val{2:end});
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2026-12-10 17:39:01  -  Last run did not close cleanly - MATLAB probably crashed
+Last step reached before the crash:
+button: received (state lose)
+2026-12-10 17:37:52
+
+

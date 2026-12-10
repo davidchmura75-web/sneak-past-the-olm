@@ -696,7 +696,8 @@ start(gameTimer);
                     btnLbl.Text = sprintf("Start Button: pressed (%d)", btnPresses);
                     lastActivity = tic;
 
-                    if gameState == "start" && startBeamOn
+                    % From start, win or lose: prey on the start beam -> straight into a new round
+                    if any(gameState == ["start", "win", "lose"]) && startBeamOn
                         gameState = "playing";
                         history = zeros(1, SMOOTH_N);
                         roundTimer = tic;
@@ -715,6 +716,8 @@ start(gameTimer);
                         eventLeaving = false;
                         eventQueue = [];
                         warnOn = false;
+                        vibPct = 0;
+                        set(gauges, "Value", 0);    % meter starts empty (lose leaves it at 100)
                         crumb("button: round started (then drawing the screen)");
                     elseif gameState == "win" || gameState == "lose"
                         gameState = "start";
@@ -821,10 +824,11 @@ start(gameTimer);
                 end
             end
 
-            % Servo: 180 on the lose screen, back to 0 on the home screen
+            % Servo: 180 on the lose screen, back to 0 on the home screen and during a round
+            % (a restart straight from the lose screen turns the olm back around)
             if gameState == "lose"
                 servoAngle = 180;
-            elseif gameState == "start"
+            elseif gameState == "start" || gameState == "playing"
                 servoAngle = 0;
             else
                 servoAngle = servoSent;     % keep where it is
